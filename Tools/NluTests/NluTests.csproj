@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the Unity-independent NLU parser outside the editor. Not part of the Unity build. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Assets/Scripts/Input/Nlu/IntentParser.cs" />
+    <Compile Include="../../Assets/Scripts/Input/Nlu/IntentLexicon.cs" />
+    <None Include="test_utterances.tsv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

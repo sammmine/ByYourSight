@@ -1,0 +1,117 @@
+# expected_intent	expected_slot (empty = none, * = any)	utterance
+# Add real participant utterances here; run:  dotnet run --project Tools/NluTests
+# --- Identify (ini apa)
+IdentifyObject		Ini apa?
+IdentifyObject		ini apa ya
+IdentifyObject		Apa ini?
+IdentifyObject		tolong ini benda apa
+IdentifyObject		benda apa ini
+IdentifyObject		yang di depan saya apa
+IdentifyObject		di depan saya ada apa?
+IdentifyObject		coba kenali ini
+IdentifyObject		itu apa sih
+IdentifyObject		What is this?
+# --- Describe scene (ada apa saja)
+DescribeScene		Ada apa saja?
+DescribeScene		ada apa aja di sini
+DescribeScene		di sekitar saya ada apa saja
+DescribeScene		benda apa saja yang ada
+DescribeScene		apa yang kamu lihat
+DescribeScene		coba lihat sekeliling
+DescribeScene		what do you see
+# --- Find (cari)
+FindObject	botol minum	Cari botol
+FindObject	botol minum	tolong carikan botol minum saya
+FindObject	botol minum	botol saya di mana ya
+FindObject	botol minum	di mana botolku
+FindObject	kunci	kunci saya dimana
+FindObject	kunci	aku lagi nyari kunci
+FindObject	handphone	hp saya ada di mana
+FindObject	handphone	tolong cariin hape
+FindObject	gelas	cari gelas
+FindObject	cangkir	cari mug
+FindObject	tas	tas ku di mana sekarang
+FindObject	botol minum	Cari botl minum
+FindObject	kursi	cari kurssi
+FindObject	laptop	letak laptop di mana
+FindObject	obat jantung	cari obat jantung
+FindObject	botol minum	where is my water bottle
+FindObject	kunci	find my keys
+FindObject		cari
+# --- Navigate (antar ke)
+NavigateTo	pintu	antar ke pintu
+NavigateTo	pintu	tolong antarkan saya ke pintu
+NavigateTo	pintu	bawa saya ke pintu
+NavigateTo	meja	saya mau ke meja
+NavigateTo	rak	arahkan saya ke rak buku
+NavigateTo	tempat sampah	tunjukkan jalan ke tempat sampah
+NavigateTo	pintu	take me to the door
+NavigateTo		antar
+# --- Save (simpan)
+SaveObject		simpan
+SaveObject		simpan objek
+SaveObject	kunci	simpan kunci
+SaveObject	kunci	tolong simpan ini sebagai kunci
+SaveObject	obat jantung	tandai ini obat jantung
+SaveObject	tas	ingat tas saya di sini
+SaveObject	botol minum	save water bottle
+# --- Repeat / detail
+Repeat		ulangi
+Repeat		tolong ulangi lagi
+Repeat		tadi apa?
+Repeat		maaf kurang jelas
+Repeat		sekali lagi dong
+Detail		detail
+Detail		jelaskan lebih lengkap
+Detail		lebih rinci
+# --- Mute / unmute
+Mute		diam
+Mute		diam dulu
+Mute		tolong jangan bicara dulu
+Mute		berhenti bicara
+Mute		hening
+Unmute		lanjut
+Unmute		bicara lagi
+Unmute		nyalakan suara
+# --- Cancel
+Cancel		batal
+Cancel		berhenti
+Cancel		stop
+Cancel		tidak jadi
+Cancel		cukup
+# --- Help
+Help		bantuan
+Help		tolong
+Help		perintah apa saja yang bisa
+Help		help
+# --- Saved list management
+ListSaved		daftar simpanan
+ListSaved		apa saja yang tersimpan
+ClearSaved		hapus simpanan
+ClearSaved		hapus semua
+# --- Yes / no (dialog answers)
+Confirm		ya
+Confirm		iya betul
+Deny		tidak
+Deny		bukan
+# --- Not a command
+None		selamat pagi
+None		hmm
+None		cuacanya cerah hari ini
+# --- Added from held-out probing (cases that failed before negation/naming/object-only support)
+Cancel		jangan antar saya ke pintu
+Cancel		saya tidak mau cari botol
+SaveObject	dapur	simpan tempat ini sebagai dapur
+FindObject	kacamata	kacamataku hilang
+FindObject	pintu	berapa jarak ke pintu
+NavigateTo	pintu	kemana pintu keluar
+FindObject	kursi	ada kursi kosong nggak di sini
+FindObject	botol minum	botol
+IdentifyObject		apa nama benda yang saya pegang
+NavigateTo	pintu	tolong antar aku keluar ruangan
+FindObject	pintu	jalan keluar di mana
+Mute		suaranya terlalu keras, diam dulu
+Repeat		tidak dengar
+FindObject	kunci kamar	kunci kamar saya di mana
+SaveObject	tas	ingat tas saya di sini
+SaveObject	kunci lemari	simpan kunci lemari

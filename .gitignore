@@ -60,3 +60,9 @@ Thumbs.db
 Tools/ObjectDetectionServer/.venv/
 Tools/ObjectDetectionServer/*.pt
 Tools/ObjectDetectionServer/__pycache__/
+
+# NLU: offline parser test runner (dotnet) and Whisper ASR server
+!Tools/NluTests/NluTests.csproj
+Tools/NluTests/bin/
+Tools/SpeechServer/.venv/
+Tools/SpeechServer/__pycache__/
