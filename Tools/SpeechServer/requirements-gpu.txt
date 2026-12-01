@@ -1,0 +1,4 @@
+# GPU (NVIDIA) extras for asr_server.py: CUDA 12 cuBLAS + cuDNN 9 used by ctranslate2.
+# pip install -r requirements.txt -r requirements-gpu.txt
+nvidia-cublas-cu12>=12.4,<13
+nvidia-cudnn-cu12>=9.1,<10

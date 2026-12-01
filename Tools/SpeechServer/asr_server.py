@@ -26,8 +26,42 @@ import time
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-import numpy as np
-from faster_whisper import WhisperModel
+import os
+
+
+def _expose_pip_cuda_dlls():
+    """
+    Windows: make cuBLAS/cuDNN from the pip wheels (nvidia-cublas-cu12, nvidia-cudnn-cu12,
+    see requirements-gpu.txt) visible to ctranslate2, so no system CUDA install or manual
+    PATH editing is needed. Must run before ctranslate2 is imported.
+    """
+    if os.name != "nt":
+        return
+    import site
+    roots = list(site.getsitepackages()) + [site.getusersitepackages()]
+    found = []
+    for root in roots:
+        nv = os.path.join(root, "nvidia")
+        if not os.path.isdir(nv):
+            continue
+        for pkg in os.listdir(nv):
+            b = os.path.join(nv, pkg, "bin")
+            if os.path.isdir(b):
+                found.append(b)
+    for b in found:
+        os.environ["PATH"] = b + os.pathsep + os.environ.get("PATH", "")
+        try:
+            os.add_dll_directory(b)
+        except (AttributeError, OSError):
+            pass
+    if found:
+        print("[asr] CUDA DLLs from pip: " + ", ".join(os.path.basename(os.path.dirname(b)) for b in found))
+
+
+_expose_pip_cuda_dlls()
+
+import numpy as np  # noqa: E402
+from faster_whisper import WhisperModel  # noqa: E402
 
 # Biases Whisper towards the app's vocabulary (command words and object names).
 DEFAULT_PROMPT = (

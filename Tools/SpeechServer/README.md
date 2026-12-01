@@ -41,14 +41,15 @@ partisipan melalui mikrofon HoloLens.
 ### Memakai GPU (opsional)
 
 `ctranslate2` membutuhkan CUDA 12 cuBLAS + cuDNN 9. Tanpa itu server tetap jalan di CPU
-(muncul pesan `GPU unusable ... falling back to CPU`). Untuk mencoba GPU:
+(muncul pesan `GPU unusable ... falling back to CPU`). Untuk GPU NVIDIA cukup:
 
 ```bash
-pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
+pip install -r requirements.txt -r requirements-gpu.txt
 ```
 
-dan pastikan folder `bin` kedua paket tersebut ada di `PATH`. Catatan: MX450 hanya 2 GB dan
-juga dipakai YOLO, jadi cek apakah keduanya muat.
+Tidak perlu instal CUDA Toolkit atau mengubah `PATH`: `asr_server.py` otomatis memakai DLL
+dari paket pip tersebut (log: `[asr] CUDA DLLs from pip: cublas, cudnn`). Yang dibutuhkan
+hanya driver NVIDIA yang cukup baru (cek dengan `nvidia-smi`, kolom *CUDA Version* ≥ 12).
 
 ## Cara memakai di aplikasi
 
