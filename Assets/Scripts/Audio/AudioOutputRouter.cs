@@ -53,9 +53,9 @@ namespace ByYourSight.Audio
         public KeyCode cycleProfileKey = KeyCode.F9;
 
         [Header("Per-profile tuning")]
-        public ProfileSettings builtInSpeaker = new ProfileSettings { voiceGainDb = 7f, earconGainDb = 4f, voiceSpatialBlend = 0.45f };
-        public ProfileSettings externalHeadphones = new ProfileSettings { voiceGainDb = 2f, earconGainDb = 0f, voiceSpatialBlend = 0.85f };
-        public ProfileSettings externalSpeaker = new ProfileSettings { voiceGainDb = 4f, earconGainDb = 2f, voiceSpatialBlend = 0f };
+        public ProfileSettings builtInSpeaker = new ProfileSettings { voiceGainDb = 4f, earconGainDb = 2f, voiceSpatialBlend = 0.45f };
+        public ProfileSettings externalHeadphones = new ProfileSettings { voiceGainDb = 0f, earconGainDb = 0f, voiceSpatialBlend = 0.85f };
+        public ProfileSettings externalSpeaker = new ProfileSettings { voiceGainDb = 2f, earconGainDb = 1f, voiceSpatialBlend = 0f };
 
         [Header("Status (read-only)")]
         [SerializeField] private AudioOutputProfile _activeProfile = AudioOutputProfile.BuiltInSpeaker;
@@ -98,6 +98,12 @@ namespace ByYourSight.Audio
             Instance = this;
             _lastAnnouncedProfile = ActiveProfile;
             AudioSettings.OnAudioConfigurationChanged += OnAudioConfigurationChanged;
+
+#if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+            // Holographic Remoting: HoloLens loudness follows the laptop's Windows volume.
+            if (GetComponent<PcVolumeGuard>() == null)
+                gameObject.AddComponent<PcVolumeGuard>();
+#endif
 
 #if WINDOWS_UWP
             try
